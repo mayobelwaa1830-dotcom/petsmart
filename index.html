@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color:#FFFFFF;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>PET SMART — $750 Reward</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #C62828;
+    --red-dark: #9E1F22;
+    --ink: #0A0F1E;
+    --muted: #5B6B85;
+    --card: #F3F6FC;
+    --line: #D5DFF0;
+  }
+  html { background: #fff !important; color-scheme: light only; -webkit-text-size-adjust: 100%; }
+  body {
+    background: #fff !important;
+    color: var(--ink) !important;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+  .page { padding: 0 22px 120px; }
+
+  /* HEADER */
+  .head { text-align: center; padding: calc(34px + env(safe-area-inset-top)) 0 26px; border-bottom: 1px solid #DDE3F0; }
+  .logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 29px; letter-spacing: 0.2em; padding-left: 0.2em; color: var(--red) !important; line-height: 1; }
+  .tag { margin-top: 14px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--muted) !important; }
+
+  .divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 26px 0 30px; }
+  .divider i { display: block; width: 56px; height: 1.5px; background: #E7B9BA; }
+  .divider b { display: block; width: 11px; height: 11px; background: var(--red); transform: rotate(45deg); }
+
+  /* TITLE */
+  h1 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 36px; line-height: 1.02; text-align: center; letter-spacing: -0.02em; color: var(--ink) !important; }
+  h1 em { font-style: italic; font-weight: 800; color: var(--red) !important; }
+  .sub { margin: 18px 0 24px; text-align: center; font-size: 15px; color: var(--muted) !important; }
+  .sub strong { color: var(--ink) !important; font-weight: 700; }
+
+  /* CARD */
+  .gc {
+    position: relative; overflow: hidden; width: 100%; aspect-ratio: 1.6 / 1;
+    border-radius: 28px; padding: 22px 22px 18px;
+    background: linear-gradient(140deg, #2E6BDB 0%, #1F52C4 45%, #12328A 100%) !important;
+    box-shadow: 0 26px 46px rgba(30,80,200,0.28);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .c1, .c2 { position: absolute; border-radius: 50%; pointer-events: none; }
+  .c1 { width: 190px; height: 190px; top: -60px; right: -52px; background: rgba(255,255,255,0.10) !important; }
+  .c2 { width: 150px; height: 150px; bottom: -70px; left: -32px; background: rgba(5,20,90,0.22) !important; }
+  .gc-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+  .gc-brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 14px; letter-spacing: 0.2em; color: #fff !important; }
+  .gc-tag { text-align: right; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; line-height: 1.5; color: rgba(255,255,255,0.82) !important; }
+  .gc-mid { position: relative; }
+  .gc-label { font-size: 10px; font-weight: 500; letter-spacing: 0.26em; color: rgba(255,255,255,0.78) !important; margin-bottom: 4px; }
+  .gc-amt { font-family: 'Playfair Display', serif; font-weight: 700; color: #fff !important; line-height: 1; white-space: nowrap; display: flex; align-items: flex-start; }
+  .gc-amt .num { font-size: clamp(48px, 15vw, 62px); letter-spacing: -1px; }
+  .gc-amt .cents { font-size: clamp(16px, 5vw, 21px); margin-top: 0.4em; margin-left: 2px; }
+  .gc-bot { position: relative; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.28); padding-top: 12px; }
+  .gc-bot span { font-size: 11px; font-weight: 500; letter-spacing: 0.26em; color: rgba(255,255,255,0.88) !important; }
+  .paw { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.22) !important; display: flex; align-items: center; justify-content: center; }
+  .paw svg { width: 17px; height: 17px; }
+
+  /* STEPS */
+  .label { margin: 38px 0 16px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.36em; padding-left: 0.36em; color: var(--red) !important; }
+  .steps { display: flex; flex-direction: column; gap: 11px; }
+  .step { display: flex; align-items: center; gap: 15px; background: var(--card) !important; border: 1.5px solid var(--line); border-radius: 20px; padding: 15px 17px; }
+  .num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--red) !important; color: #fff !important; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .step-text { font-size: 15.5px; font-weight: 500; line-height: 1.35; color: var(--ink) !important; }
+
+  /* REVIEWS */
+  .reviews { margin-top: 44px; text-align: center; }
+  .reviews .label { margin: 0 0 8px; }
+  h2 { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 31px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink) !important; }
+  h2 em { font-style: italic; font-weight: 800; color: var(--red) !important; }
+  .rating { margin: 12px 0 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .stars { color: var(--red) !important; letter-spacing: 3px; }
+  .rating .stars { font-size: 17px; }
+  .rating small { font-size: 13px; color: var(--muted) !important; font-weight: 500; }
+
+  .rv { text-align: left; background: var(--card) !important; border: 1.5px solid var(--line); border-radius: 22px; padding: 16px 17px 18px; margin-bottom: 13px; }
+  .rv-head { display: flex; align-items: center; gap: 12px; }
+  .av { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--red) !important; color: #fff !important; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .rv-name { font-size: 16px; font-weight: 700; color: var(--ink) !important; }
+  .rv-time { margin-left: auto; font-size: 13px; color: var(--muted) !important; white-space: nowrap; }
+  .rv .stars { display: block; margin: 10px 0 8px; font-size: 14px; letter-spacing: 2px; }
+  .rv p { font-size: 15px; line-height: 1.55; color: var(--ink) !important; }
+
+  /* STICKY CTA */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff !important; border-top: 1px solid #DDE3F0; padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    max-width: 380px; margin: 0 auto; padding: 17px 14px; border-radius: 16px; text-decoration: none;
+    background: linear-gradient(100deg, #C62828 0%, var(--red-dark) 100%) !important; color: #fff !important;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+    box-shadow: 0 12px 24px rgba(198,40,40,0.28);
+    -webkit-tap-highlight-color: transparent; transition: transform .1s ease, opacity .15s ease;
+  }
+  .cta span { padding-left: 0.26em; }
+  .cta:active { transform: scale(0.985); opacity: .94; }
+
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #fff !important; color: var(--ink) !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="logo">PET SMART</div>
+    <div class="tag">PETS · FOOD · TOYS &amp; TREATS</div>
+  </header>
+
+  <main class="page">
+
+    <div class="divider"><i></i><b></b><i></i></div>
+
+    <h1>PET SMART <em>Rewards</em> Program</h1>
+    <p class="sub">Claim your <strong>$750 PET SMART gift reward</strong></p>
+
+    <section class="gc" aria-label="PET SMART gift card">
+      <div class="c1"></div><div class="c2"></div>
+      <div class="gc-top">
+        <div class="gc-brand">PET SMART</div>
+        <div class="gc-tag">DIGITAL<br>REWARD</div>
+      </div>
+      <div class="gc-mid">
+        <div class="gc-label">REWARD VALUE</div>
+        <div class="gc-amt"><span class="num">$750</span><span class="cents">.00</span></div>
+      </div>
+      <div class="gc-bot">
+        <span>GIFT CARD</span>
+        <div class="paw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6.5" cy="9.5" r="1.8"/><circle cx="10.5" cy="5.5" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="19" cy="11" r="1.8"/>
+            <path d="M8 17.2c0-2.6 2.2-5 4.2-5s4.4 2.3 4.4 4.9c0 2.2-1.9 2.9-3.2 2.4-.9-.3-1.4-.3-2.3 0C9.7 20.1 8 19.4 8 17.2z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="label">HOW IT WORKS</div>
+    <section class="steps">
+      <div class="step"><div class="num">1</div><div class="step-text">Click "Claim Now"</div></div>
+      <div class="step"><div class="num">2</div><div class="step-text">Enter your email and basic info</div></div>
+      <div class="step"><div class="num">3</div><div class="step-text">Complete 4–5 sponsored deals</div></div>
+      <div class="step"><div class="num">4</div><div class="step-text">Enjoy your $750 PetSmart reward</div></div>
+    </section>
+
+    <section class="reviews">
+      <div class="label">MEMBER VOUCHES</div>
+      <h2>What <em>Members</em> Say</h2>
+      <div class="rating"><span class="stars">★★★★★</span><small>4.9 · 9,241 reviews</small></div>
+
+      <article class="rv">
+        <div class="rv-head"><div class="av">R</div><div class="rv-name">Rachel K.</div><div class="rv-time">2 hours ago</div></div>
+        <span class="stars">★★★★★</span>
+        <p>Steps were easy to follow and the digital reward landed in my inbox. Stocked up on dog food and treats for the month.</p>
+      </article>
+
+      <article class="rv">
+        <div class="rv-head"><div class="av">T</div><div class="rv-name">Tony B.</div><div class="rv-time">5 hours ago</div></div>
+        <span class="stars">★★★★★</span>
+        <p>Wasn't sure at first, but verification was straightforward. Picked up toys and treats for my pets.</p>
+      </article>
+
+      <article class="rv">
+        <div class="rv-head"><div class="av">N</div><div class="rv-name">Nicole P.</div><div class="rv-time">Yesterday</div></div>
+        <span class="stars">★★★★★</span>
+        <p>Smooth process from start to finish. Used my reward on our latest pet supplies order.</p>
+      </article>
+
+      <article class="rv">
+        <div class="rv-head"><div class="av">A</div><div class="rv-name">Andre W.</div><div class="rv-time">2 days ago</div></div>
+        <span class="stars">★★★★★</span>
+        <p>Simple to follow. Between the deals and the in-store discounts, I've already put part of my balance toward pet essentials this week.</p>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<div class="dock">
+  <a class="cta" href="https://linkthem.net/?offer_id=4901&aff_id=186061" target="_blank" rel="noopener"><span>Claim Now</span> →</a>
+</div>
+
+</body>
+</html>
